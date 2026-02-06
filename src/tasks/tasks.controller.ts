@@ -1,31 +1,38 @@
-import { Controller, Delete, Get, Patch, Post, Put } from '@nestjs/common';
-import { TasksService } from './tasks.service';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Put,
+} from '@nestjs/common';
 
-@Controller({})
+@Controller('/tasks')
 export class TaskController {
-  constructor(private tasksService: TasksService) {}
-  @Get('/tasks')
-  getAllTask() {
-    return this.tasksService.getTasks();
+  @Get()
+  getAllTasks() {
+    return [1, 2, 3];
   }
 
-  @Post('/tasks')
-  createTask() {
-    return 'Creando tareas';
+  @Get(':id')
+  getTask(@Param('id') id: number) {
+    return id;
   }
 
-  @Put('/tasks')
-  updateTask() {
-    return 'Actualizando tareas';
+  @Post()
+  createTask(@Body() body: any) {
+    return body;
   }
 
-  @Delete('/tasks')
-  deleteTask() {
-    return 'Eliminando tareas';
+  @Put(':id')
+  updateTask(@Param('id') id: number, @Body() body: any) {
+    return body;
   }
 
-  @Patch('/tasks')
-  updateTaskStatus() {
-    return 'Actualizando el estado';
+  @Delete(':id')
+  deleteTask(@Param('id') id: number) {
+    return true;
   }
 }

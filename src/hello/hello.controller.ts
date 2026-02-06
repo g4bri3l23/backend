@@ -1,9 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
 
-@Controller('/')
+@Controller()
 export class HelloController {
   @Get('/')
   index() {
-    return 'Home Page';
+    return 'Hola mundo';
   }
 }

@@ -1,11 +1,31 @@
 import { Injectable } from '@nestjs/common';
 
+export interface User {
+  name: string;
+  age: number;
+}
+
 @Injectable()
 export class TasksService {
+  private tasks = [];
+
   getTasks() {
-    return ['Task 1', 'Task 2', 'Task 3'];
+    return this.tasks;
   }
-  testing() {
-    return 'test!!!';
+
+  createTask() {
+    return 'Creando Tareas';
+  }
+
+  updateTask() {
+    return 'Actualizando tareas';
+  }
+
+  deleteTask() {
+    return 'Eliminando tareas';
+  }
+
+  updateTaskStatus() {
+    return 'Actulizando el estado de una tarea';
   }
 }
