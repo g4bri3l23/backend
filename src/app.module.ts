@@ -1,27 +1,33 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Categoria } from './categorias/entities/categoria.entity';
+import { Producto } from './productos/entities/producto.entity';
+import { Usuario } from './usuarios/entities/usuario.entity';
+import { Pedido } from './pedidos/entities/pedido.entity';
+import { DetallesPedido } from './detalles-pedidos/entities/detalles-pedido.entity';
+import { UsuariosModule } from './usuarios/usuarios.module';
+import { ProductosModule } from './productos/productos.module';
+import { PedidosModule } from './pedidos/pedidos.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import [ TypeOrmMOdule ] from '@nestjs/typeorm';
-import { DataSource } from 'typeorm'
-import { CategoriasModule } from './categorias/categorias.module';
-import { ProductosModule } from './productos/productos.module';
-import { UsuariosModule } from './usuarios/usuarios.module';
-import { PedidosModule } from './pedidos/pedidos.module';
-import { DetallesPedidosModule } from './detalles-pedidos/detalles-pedidos.module';
 
 @Module({
-  imports: [TypeOrmModule.forRoot({
+  imports: [
+    TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
-      port: 3306,
+      port: 5432,
       username: 'postgres',
-      password: '1234',
+      password: 'c1dw4d3b14n',
       database: 'tiendaabarrotes',
-      entities: [],
-      synchronize: true,, CategoriasModule, ProductosModule, UsuariosModule, PedidosModule, DetallesPedidosModule],
+      entities: [Categoria, Producto, Usuario, Pedido, DetallesPedido],
+      synchronize: true,
+    }),
+    UsuariosModule,
+    ProductosModule,
+    PedidosModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {
-  constructor(private dataSource: DataSource){}
-}
+export class AppModule {}
